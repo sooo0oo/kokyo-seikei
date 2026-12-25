@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1D3FA8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="公共・政経">
+<title>公共，政治・経済</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D3FA8'/%3E%3Crect x='12' y='14' width='16' height='36' rx='4' fill='%23fff'/%3E%3Crect x='34' y='14' width='18' height='6' rx='3' fill='%23fff' opacity='.9'/%3E%3Crect x='34' y='27' width='18' height='6' rx='3' fill='%23fff' opacity='.6'/%3E%3Crect x='34' y='40' width='12' height='6' rx='3' fill='%23fff' opacity='.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #1D3FA8; --pill: #3856B3; --pill-2: #4865BC; --pale: #E8EDFB; --pale-2: #F4F6FD; --rule: #D3DCF2;
+  --ink: #161B2B; --ink-2: #4A5470; --red: #D01C2B; --amber: #FFF4DF; --amber-ink: #8A4B00;
+  --side: clamp(232px, 18vw, 268px);
+  --font: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font); font-size: 18px; line-height: 1.9; color: var(--ink); background: #fff; overflow-wrap: anywhere; line-break: strict; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--blue); }
+:focus-visible { outline: 3px solid #FFB84D; outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* ---------- 左のメニュー ---------- */
+.side { position: fixed; inset: 0 auto 0 0; width: var(--side); background: var(--blue); color: #fff; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px calc(24px + env(safe-area-inset-bottom)); scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.35) transparent; z-index: 30; }
+.brand { min-height: 120px; padding: 40px 4px 20px; line-height: 1.5; }
+.brand strong { display: block; font-size: 17px; font-weight: 900; }
+.brand span { display: block; margin-top: 4px; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.grp { margin-bottom: 6px; }
+.gh { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 46px; padding: 6px 4px; border: 0; border-radius: 8px; background: none; color: #fff; text-align: left; font-size: 15px; font-weight: 700; line-height: 1.45; }
+.gh span { flex: 1; }
+.gh small { font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.gh::after { content: ""; width: 7px; height: 7px; margin: -3px 4px 0 2px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); flex: none; }
+.gh[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
+.gh:hover { background: rgba(255,255,255,.08); }
+.items { list-style: none; margin: 2px 0 14px; padding: 0; display: grid; gap: 8px; }
+.pill { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 9px 12px 9px 20px; border-radius: 10px; background: var(--pill); color: #fff; font-size: 15.5px; font-weight: 700; line-height: 1.45; text-decoration: none; }
+.pill span { flex: 1; }
+.pill:hover { background: var(--pill-2); }
+.pill[aria-current] { background: #fff; color: var(--ink); }
+.pill svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.pill[aria-current] svg { color: var(--blue); }
+.sfoot { margin-top: 20px; padding: 14px 4px 0; border-top: 1px solid rgba(255,255,255,.22); display: grid; justify-items: start; gap: 2px; }
+.sfoot button { min-height: 40px; padding: 0; border: 0; background: none; color: #fff; font-size: 13.5px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 右の本文 ---------- */
+.main { margin-left: var(--side); padding: 48px 40px calc(80px + env(safe-area-inset-bottom)) 64px; min-height: 100vh; }
+.art { max-width: 760px; }
+h1 { text-wrap: balance; display: inline-block; min-width: min(360px, 100%); max-width: 100%; margin: 0 0 36px; padding: 24px 36px; border-radius: 14px; background: var(--pale); font-size: 34px; font-weight: 900; line-height: 1.35; letter-spacing: .01em; }
+h1:focus { outline: none; }
+.txt > * { margin: 0; }
+.txt p { margin: 0 0 1.35em; text-wrap: pretty; }
+.txt .lead { margin-bottom: 1.5em; font-weight: 500; color: var(--ink-2); }
+.txt h2 { margin: 2.1em 0 .75em; font-size: 23px; font-weight: 900; line-height: 1.5; color: var(--blue); }
+.txt h3 { margin: 1.8em 0 .6em; font-size: 19px; font-weight: 700; line-height: 1.6; }
+.txt h2 + h3 { margin-top: .4em; }
+.txt b { font-weight: 700; color: var(--red); }
+.txt strong { font-weight: 700; }
+h1, .txt h2, .txt h3, .txt th, .pill, .gh, .flow b { word-break: auto-phrase; }
+.txt ul { margin: 0 0 1.5em; padding: 0; list-style: none; }
+.txt li { position: relative; padding-left: 1.25em; margin-bottom: .45em; }
+.txt ul > li::before { content: ""; position: absolute; left: .3em; top: .82em; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+.txt li ul { margin: .45em 0 0; }
+.txt li li::before { background: none; border: 1.5px solid var(--blue); }
+
+.tw { margin: 0 0 1.7em; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.75; }
+th, td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); font-weight: 400; }
+thead th { background: var(--pale); font-weight: 700; font-size: 15px; border-bottom: 0; vertical-align: middle; }
+thead th:first-child { border-radius: 8px 0 0 8px; } thead th:last-child { border-radius: 0 8px 8px 0; }
+tbody th { font-weight: 700; }
+.nh tr:first-child > * { border-top: 1px solid var(--rule); }
+.t2 tbody th { width: 34%; } .t3 tbody th { width: 24%; } .t4 tbody th, .t5 tbody th { width: 19%; }
+.grid th, .grid td { width: auto !important; }
+
+.flow { list-style: none; margin: 0 0 1.9em; padding: 0; display: grid; gap: 22px; }
+.txt .flow li { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 2px 18px; align-items: baseline; margin: 0; padding: 12px 18px; border-radius: 10px; background: var(--pale); line-height: 1.75; }
+.flow li b { color: inherit; } .flow li span b { color: var(--red); }
+.flow li > b:only-child { grid-column: 1 / -1; }
+.flow li:not(:last-child)::after { content: ""; position: absolute; left: 26px; bottom: -16px; width: 11px; height: 11px; border: solid var(--blue); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-3px, -3px); }
+
+.box { margin: 0 0 1.7em; padding: 16px 20px; border: 1.5px solid var(--rule); border-radius: 10px; }
+.txt .box p { margin: 0; } .txt .box .bt { font-weight: 700; margin-bottom: 4px; }
+.txt .note, .txt .add { margin: 0 0 1.6em; padding: 14px 18px; border-radius: 10px; line-height: 1.8; }
+.note { background: var(--amber); } .add { background: var(--pale-2); }
+.note > span, .add > span { display: inline-block; margin-right: .8em; padding: 0 10px; border-radius: 6px; font-size: 14px; font-weight: 700; line-height: 1.8; color: #fff; }
+.note > span { background: var(--amber-ink); } .add > span { background: var(--blue); }
+.sum { margin: 2.6em 0 2em; padding: 24px 28px 14px; border-radius: 14px; background: var(--pale); }
+.txt .sum h2, .txt .vids h2 { margin: 0 0 .5em; font-size: 19px; }
+.txt .sum ul { margin-bottom: .4em; }
+.vids { margin-bottom: 2.4em; font-size: 16px; }
+.txt .vids ul { margin: 0; } .vids a { display: inline-block; padding: 3px 0; }
+
+/* 図 */
+.fig { margin: .4em 0 1.8em; }
+.fig svg { display: block; width: 100%; max-width: 540px; height: auto; font-family: var(--font); }
+.fig + .fig { margin-top: -.6em; }
+figcaption { margin-top: 6px; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+.leg { margin: 12px 0 0; padding: 0; counter-reset: n; list-style: none; max-width: 600px; font-size: 15px; line-height: 1.7; }
+.txt .leg li { counter-increment: n; padding-left: 30px; margin-bottom: 4px; }
+.leg li::before { content: counter(n); position: absolute; left: 0; top: .18em; width: 20px; height: 20px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 12.5px; font-weight: 700; line-height: 20px; text-align: center; }
+.leg li b { color: inherit; }
+.fig text { font-size: 13.5px; fill: var(--ink); font-weight: 500; }
+.fig .f-s { font-size: 12px; fill: var(--ink-2); } .fig .f-xs { font-size: 12.5px; }
+.fig .f-b { font-weight: 700; } .fig .f-r { font-weight: 700; fill: var(--red); } .fig .f-w { font-weight: 700; fill: #fff; }
+.f-box { fill: var(--pale); } .f-nav { fill: var(--blue); } .f-pos { fill: #DCE5FB; } .f-neg { fill: #ECEEF4; } .f-mix { fill: #E4E9F8; }
+.f-m1 { fill: #C3D0F5; } .f-m2 { fill: #D0DAF7; } .f-m3 { fill: #DBE3F9; } .f-m4 { fill: #E6ECFB; }
+.f-line { stroke: #8B9BC9; stroke-width: 1.5; fill: none; } .f-ar { stroke: var(--blue); stroke-width: 2; fill: none; } .f-tip { fill: var(--blue); }
+.f-thin { stroke-width: 1.5; } .f-ax { stroke: var(--ink); stroke-width: 1.5; } .f-dash { stroke: #8B9BC9; stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+.f-dl { stroke: var(--blue); stroke-width: 2.5; } .f-sl { stroke: #C26A00; stroke-width: 2.5; } .f-old { opacity: .38; } .fig .f-dt { fill: var(--blue); font-weight: 700; } .fig .f-st { fill: #9A5200; font-weight: 700; }
+.f-bg { fill: #fff; } .f-gap { stroke: var(--ink); stroke-width: 1.5; } .f-dot { fill: var(--ink); } .f-dotr { fill: var(--red); } .f-redar { stroke: var(--ink); }
+.f-curve { stroke: var(--blue); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; } .f-redc { stroke: var(--red); } .f-area { fill: #F9E3E5; }
+.f-bar { fill: #3F62CC; } .f-bar2 { fill: #A9B4D0; } .f-sea { fill: #DCE9FA; } .f-land { fill: #6E7A55; }
+
+/* 下の操作 */
+.read { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 2px solid var(--blue); border-radius: 10px; background: #fff; color: var(--blue); font-size: 17px; font-weight: 700; }
+.read svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.read .ck { visibility: hidden; } .read[aria-pressed="true"] .ck { visibility: visible; }
+.read[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.pn { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.pn a { display: block; padding: 14px 20px; border-radius: 10px; background: var(--pale-2); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 16px; line-height: 1.6; }
+.pn a:hover { background: var(--pale); }
+.pn small { display: block; font-size: 13px; font-weight: 500; color: var(--ink-2); } .pn .nx { text-align: right; grid-column: 2; }
+.wait { color: var(--ink-2); }
+
+/* スマホの上の帯 */
+.bar { display: none; }
+.shade { position: fixed; inset: 0; background: rgba(10, 18, 48, .5); z-index: 25; }
+
+/* ログイン・取りこみ */
+.gate { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: var(--pale); }
+.card { width: min(440px, 100%); padding: 36px 32px; border-radius: 16px; background: #fff; font-size: 16px; }
+.card h1 { display: block; min-width: 0; margin: 0 0 12px; padding: 0; background: none; font-size: 26px; }
+.card p { margin: 0 0 16px; } .card label { display: block; margin: 14px 0 4px; font-weight: 700; font-size: 15px; }
+.card input[type=email], .card input[type=password] { width: 100%; height: 50px; padding: 0 14px; border: 1.5px solid #9AA6C6; border-radius: 10px; background: #fff; font-size: 16px; }
+.btn { width: 100%; min-height: 52px; margin-top: 22px; border: 0; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 700; font-size: 17px; }
+.btn[disabled] { opacity: .55; cursor: default; }
+.link { min-height: 44px; margin-top: 6px; padding: 0; border: 0; background: none; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; font-size: 15px; }
+.msg { min-height: 1.9em; margin: 14px 0 0 !important; font-weight: 700; } .uid { font-size: 14px; user-select: all; }
+.filein { display: block; margin-top: 8px; padding: 18px; border: 2px dashed #9AA6C6; border-radius: 12px; text-align: center; cursor: pointer; font-weight: 700 !important; color: var(--blue); }
+.filein input { position: absolute; width: 1px; height: 1px; opacity: 0; } .filein:focus-within { outline: 3px solid #FFB84D; outline-offset: 2px; }
+
+@media (max-width: 860px) {
+  body { font-size: 17px; }
+  .bar { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 20; min-height: 56px; padding: env(safe-area-inset-top) 14px 0; background: var(--blue); color: #fff; }
+  .bar button { display: flex; align-items: center; gap: 9px; min-height: 44px; margin-left: -6px; padding: 0 12px 0 8px; border: 0; border-radius: 9px; background: var(--pill); color: #fff; font-size: 15px; font-weight: 700; }
+  .bar svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+  .bar span { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; line-height: 1.4; text-align: right; }
+  .side { width: min(320px, 86vw); transform: translateX(-102%); visibility: hidden; transition: transform .2s ease, visibility 0s .2s; padding-top: env(safe-area-inset-top); }
+  .side.on { transform: none; visibility: visible; transition: transform .2s ease; }
+  .brand { min-height: 0; padding: 22px 4px 14px; }
+  .main { margin-left: 0; padding: 22px 18px calc(64px + env(safe-area-inset-bottom)); }
+  h1 { display: block; min-width: 0; margin-bottom: 24px; padding: 18px 20px; font-size: 25px; }
+  .txt h2 { font-size: 20.5px; } .txt h3 { font-size: 18px; }
+  .sum { padding: 20px 18px 10px; }
+}
+@media (max-width: 640px) {
+  table { font-size: 15.5px; } th, td { padding: 9px 10px; }
+  .txt .flow li { grid-template-columns: 1fr; padding: 11px 16px; }
+  /* 3列より多い表は、1行ずつのまとまりにして読む */
+  .stk thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stk, .stk tbody, .stk tr, .stk th, .stk td { display: block; width: auto !important; }
+  .stk tr { padding: 12px 0; border-top: 1px solid var(--rule); } .stk tr:last-child { border-bottom: 1px solid var(--rule); }
+  .stk th, .stk td, .stk tr:first-child > * { border: 0; padding: 0; } .stk tbody th { margin-bottom: 4px; font-size: 16.5px; }
+  .stk td { margin-top: 5px; } .stk td[data-h] { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: 10px; }
+  .stk td[data-h]::before { content: attr(data-h); font-size: 13px; line-height: 1.6; padding-top: 3px; color: var(--ink-2); }
+  .grid { font-size: 15px; } .grid th, .grid td { padding: 9px 6px; }
+  .pn { grid-template-columns: 1fr; } .pn .nx { grid-column: 1; order: -1; }
+  .read { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media print { .side, .bar, .shade, .acts, .pn { display: none !important; } .main { margin: 0; padding: 0; } body { font-size: 11pt; } .txt h2 { break-after: avoid; } .fig, .tw, .box, .note, .add, .sum { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div id="app"><div class="gate"><p>読み込んでいます…</p></div></div>
+<script>
+/* Firebase の設定。だれが読み書きできるかは Firestore のルールとログインで決まり、この値だけでは中身を見られない */
+window.FIREBASE_CONFIG = {
+  "apiKey": "AIzaSyDDb2kydfvY2SqSw2EmE4wQIzCgiSjboMw",
+  "authDomain": "sokujyuku.firebaseapp.com",
+  "projectId": "sokujyuku",
+  "storageBucket": "sokujyuku.firebasestorage.app",
+  "messagingSenderId": "1022479978287",
+  "appId": "1:1022479978287:web:11dea0d56f95850eb15bda"
+};
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(() => {
+'use strict';
+const APP = 'kokyo-seikei', META = 'kokyo_meta', PART = (i) => 'kokyo_p' + String(i + 1).padStart(2, '0');
+const root = document.getElementById('app'), $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>';
+const code = (e) => (e && e.code ? String(e.code).replace('firestore/', '') : '不明');
+const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 保存できなくても読める */ } }, del(k) { try { localStorage.removeItem(k); } catch (e) { /* なし */ } } };
+let auth, fs;
+
+// ------------------------------------------------------------ ログイン
+function gate(inner) { document.title = '公共，政治・経済'; root.innerHTML = `<div class="gate"><main class="card"><h1>公共，政治・経済</h1>${inner}</main></div>`; }
+function outButton() { const b = $('g-out'); if (b) b.addEventListener('click', signOut); }
+let leaving = false; // ログアウト中。控えを消し終わるまで、画面を読み込み直さない
+async function signOut() {
+  leaving = true;
+  try { await auth.signOut(); } catch (e) { /* 次へ進む */ }
+  try { await fs.terminate(); await fs.clearPersistence(); } catch (e) { /* 端末の控えがないだけ */ }
+  location.reload();
+}
+const AUTH = { 'auth/invalid-email': 'メールアドレスの形が正しくないようです。', 'auth/too-many-requests': '何度もまちがえたため、しばらく使えません。少し待ってからもう一度ためしてください。', 'auth/network-request-failed': 'ネットにつながっていないようです。', 'auth/user-disabled': 'このアカウントは使えません。' };
+const authMsg = (e) => AUTH[e && e.code] || 'メールアドレスかパスワードがちがうようです。';
+function gateLogin() {
+  gate(`<p>暗記帳と同じアカウントでログインすると開きます。</p>
+    <form id="lg" novalidate><label for="em">メールアドレス</label><input id="em" type="email" autocomplete="email" inputmode="email" spellcheck="false">
+    <label for="pw">パスワード</label><input id="pw" type="password" autocomplete="current-password">
+    <button class="btn" type="submit">ログイン</button><button class="link" type="button" id="fg">パスワードを忘れた</button><p class="msg" id="lm" role="status"></p></form>`);
+  const m = $('lm'), bs = $('lg').querySelectorAll('button');
+  const run = async (reset) => {
+    const em = $('em').value.trim(), pw = $('pw').value;
+    if (!em) { m.textContent = 'メールアドレスを入力してください。'; $('em').focus(); return; }
+    if (!reset && !pw) { m.textContent = 'パスワードを入力してください。'; $('pw').focus(); return; }
+    bs.forEach((b) => { b.disabled = true; }); m.textContent = 'お待ちください…';
+    try {
+      if (reset) { await auth.sendPasswordResetEmail(em); m.textContent = '登録済みのアドレスなら、再設定のメールが届きます。'; }
+      else await auth.signInWithEmailAndPassword(em, pw);
+    } catch (e) { m.textContent = authMsg(e); }
+    bs.forEach((b) => { b.disabled = false; });
+  };
+  $('lg').addEventListener('submit', (e) => { e.preventDefault(); run(false); });
+  $('fg').addEventListener('click', () => run(true));
+}
+function gateFail(t, out) {
+  gate(`<p>${esc(t)}</p><button class="btn" id="g-re">もう一度読み込む</button>${out ? '<button class="link" id="g-out">ログアウト</button>' : ''}`);
+  $('g-re').addEventListener('click', () => location.reload()); outButton();
+}
+function gateDenied(u) { gate(`<p><strong>${esc(u.email || 'このアカウント')}</strong> には、この教材を開く権限がありません。</p><p>アカウントID：<code class="uid">${esc(u.uid)}</code></p><button class="link" id="g-out">ログアウト</button>`); outButton(); }
+
+// ------------------------------------------------------------ 教材ファイルの取りこみ
+function checkFile(d) {
+  if (!d || d.app !== APP || !Array.isArray(d.parts) || !d.parts.length) throw new Error('この教材のファイルではないようです。');
+  const ids = new Set();
+  for (const p of d.parts) {
+    if (typeof p.id !== 'string' || typeof p.title !== 'string' || !Array.isArray(p.lessons) || !p.lessons.length) throw new Error('ファイルの中身が足りません。');
+    for (const l of p.lessons) {
+      if (!/^[a-z0-9_]+$/.test(l.id || '') || ids.has(l.id) || !l.title || !l.menu || typeof l.html !== 'string') throw new Error('ファイルの中身が正しくありません（' + (l.id || '?') + '）。');
+      if (/<\s*(script|iframe|object|embed|link|meta|form)|\son[a-z]+\s*=|javascript:/i.test(l.html)) throw new Error('使えない書き方がふくまれています（' + l.id + '）。');
+      ids.add(l.id);
+    }
+  }
+  return d;
+}
+function gateImport(back) {
+  gate(`<p>${back ? '新しい教材ファイルを選ぶと、いまの内容と入れかわります。「読んだ」の記録は残ります。' : 'まだ教材が入っていません。教材ファイル（kokyo.json）を選んでください。最初の1回だけの作業です。'}</p>
+    <label class="filein"><input type="file" id="fi" accept=".json,application/json">教材ファイルを選ぶ</label><p class="msg" id="im" role="status"></p>
+    ${back ? '<button class="link" id="bk">もどる</button>' : '<button class="link" id="g-out">ログアウト</button>'}`);
+  outButton(); if (back) $('bk').addEventListener('click', () => location.reload());
+  $('fi').addEventListener('change', async (e) => {
+    const f = e.target.files[0], m = $('im'); if (!f) return; e.target.disabled = true;
+    try {
+      let d; try { d = JSON.parse(await f.text()); } catch (x) { throw new Error('ファイルを読めませんでした。'); }
+      checkFile(d); const col = fs.collection('content'), t = Date.now(), n = d.parts.length;
+      for (let i = 0; i < n; i++) { m.textContent = `書きこんでいます… ${i + 1} / ${n}`; await col.doc(PART(i)).set({ v: 1, app: APP, rev: d.rev, id: d.parts[i].id, h: JSON.stringify(d.parts[i].lessons.map((l) => [l.id, l.html])), t }); }
+      await col.doc(META).set({ v: 1, app: APP, rev: d.rev, title: d.title || '', t, m: JSON.stringify(d.parts.map((p) => ({ id: p.id, title: p.title, lessons: p.lessons.map((l) => [l.id, l.title, l.menu]) }))) });
+      m.textContent = '入りました。教材を開きます。'; setTimeout(() => location.reload(), 500);
+    } catch (x) { e.target.disabled = false; e.target.value = ''; m.textContent = x.code ? '書きこめませんでした（' + code(x) + '）。' : x.message; }
+  });
+}
+
+// ------------------------------------------------------------ 本体
+function start(u, meta) {
+  const parts = JSON.parse(meta.m).map((p, i) => ({ i, id: p.id, title: p.title, lessons: p.lessons.map(([id, title, menu]) => ({ id, title, menu, p: i })) }));
+  const all = parts.flatMap((p) => p.lessons), at = new Map(all.map((l, k) => [l.id, k]));
+  const LAST = 'kokyo.last', MARK = 'kokyo.read.' + u.uid, wide = matchMedia('(min-width: 861px)');
+
+  root.innerHTML = `<div class="bar"><button id="mb" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>メニュー</button><span id="bt"></span></div>
+    <aside class="side" id="side" aria-label="単元のメニュー"><div class="brand"><strong>公共，政治・経済</strong><span id="pg"></span></div><nav id="nav"></nav>
+      <div class="sfoot"><button id="imp">教材ファイルを入れかえる</button><button id="so">ログアウト</button></div></aside>
+    <div class="shade" id="shade" hidden></div>
+    <main class="main" id="main"><article class="art"><h1 id="h1" tabindex="-1"></h1><div class="txt" id="txt"></div>
+      <div class="acts"><button class="read" id="rd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path class="ck" d="M7.5 12.5l3 3 6-7"/></svg><span>読んだ</span></button></div><nav class="pn" id="pn" aria-label="前後の単元"></nav></article></main>`;
+
+  // 読んだ印。単元ごとに「いつ・どちらにしたか」を持ち、新しいほうを正しいとする
+  const marks = new Map();
+  const absorb = (s) => { let ch = false; for (const x of String(s || '').split(',')) { const m = /^([a-z0-9_]+)([+-])([0-9a-z]+)$/.exec(x); if (!m || !at.has(m[1])) continue; const t = parseInt(m[3], 36), o = marks.get(m[1]); if (!o || t > o.t) { marks.set(m[1], { on: m[2] === '+', t }); ch = true; } } return ch; };
+  const pack = () => [...marks].map(([k, v]) => k + (v.on ? '+' : '-') + v.t.toString(36)).join(',');
+  const isRead = (id) => !!(marks.get(id) && marks.get(id).on);
+  absorb(ls.get(MARK));
+  const ref = fs.collection('users').doc(u.uid).collection('decks').doc('kokyo'); let timer = 0;
+  const push = () => { clearTimeout(timer); timer = setTimeout(() => { ref.set({ v: 1, n: all.length, s: pack(), t: Date.now() }).catch(() => { /* 端末には残っている。次に開いたときに送る */ }); }, 600); };
+  ref.onSnapshot((d) => { const s = d.exists ? d.data().s : ''; const ch = absorb(s); if (ch) { ls.set(MARK, pack()); paintMarks(); } if (marks.size && pack().split(',').sort().join() !== String(s || '').split(',').sort().join() && !(d.metadata && d.metadata.hasPendingWrites)) push(); }, () => {});
+
+  // メニュー
+  const nav = $('nav');
+  nav.innerHTML = parts.map((p) => `<section class="grp"><button class="gh" id="gh${p.i}" aria-expanded="false" aria-controls="gl${p.i}"><span>${esc(p.title)}</span><small></small></button>
+    <ul class="items" id="gl${p.i}" hidden>${p.lessons.map((l) => `<li><a class="pill" id="pl-${l.id}" href="#${l.id}"><span>${esc(l.menu)}</span></a></li>`).join('')}</ul></section>`).join('');
+  const openGroup = (i, on) => { $('gh' + i).setAttribute('aria-expanded', on); $('gl' + i).hidden = !on; };
+  parts.forEach((p) => $('gh' + p.i).addEventListener('click', () => openGroup(p.i, $('gl' + p.i).hidden)));
+  function paintMarks() {
+    let sum = 0;
+    for (const p of parts) {
+      let k = 0;
+      for (const l of p.lessons) { const a = $('pl-' + l.id), on = isRead(l.id), svg = a.querySelector('svg'); if (on) k++; if (on && !svg) a.insertAdjacentHTML('beforeend', CHECK + '<i hidden>読んだ</i>'); if (!on && svg) { svg.remove(); a.querySelector('i').remove(); } a.setAttribute('aria-label', l.menu + (on ? '（読んだ）' : '')); }
+      sum += k; $('gh' + p.i).querySelector('small').textContent = `${k}/${p.lessons.length}`;
+    }
+    $('pg').textContent = `読んだ単元 ${sum} / ${all.length}`;
+    if (cur) { const on = isRead(cur.id); $('rd').setAttribute('aria-pressed', on); }
+  }
+
+  // スマホの引き出しメニュー
+  const side = $('side'), mb = $('mb');
+  const drawer = (on) => {
+    if (!$('shade')) return; // 取りこみの画面に切りかわったあと
+    side.classList.toggle('on', on); $('shade').hidden = !on; mb.setAttribute('aria-expanded', on); $('main').inert = on; document.body.style.overflow = on ? 'hidden' : '';
+    if (on) { const c = nav.querySelector('[aria-current]'); if (c) { c.scrollIntoView({ block: 'center' }); c.focus({ preventScroll: true }); } } else if (!wide.matches && side.contains(document.activeElement)) mb.focus();
+  };
+  mb.addEventListener('click', () => drawer(!side.classList.contains('on'))); $('shade').addEventListener('click', () => drawer(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && side.classList.contains('on')) drawer(false); });
+  wide.addEventListener('change', () => drawer(false));
+
+  // 本文。まず端末の控えを見て、古いか無ければサーバーから取る
+  const bodies = new Map(), pend = new Map();
+  const take = (i, snap) => { const d = snap.exists ? snap.data() : null; if (!d || d.rev !== meta.rev) return false; for (const [id, h] of JSON.parse(d.h)) bodies.set(id, h); return true; };
+  function load(i) {
+    if (pend.has(i)) return pend.get(i);
+    const r = fs.collection('content').doc(PART(i));
+    const p = (async () => { try { if (take(i, await r.get({ source: 'cache' }))) return; } catch (e) { /* 控えがない */ } if (!take(i, await r.get())) throw Object.assign(new Error('old'), { code: 'not-found' }); })();
+    pend.set(i, p); p.catch(() => pend.delete(i)); return p;
+  }
+  let cur = null, seq = 0;
+  async function show(id, first) {
+    const k = at.get(id), l = all[k], me = ++seq; cur = l; ls.set(LAST, id);
+    document.title = l.title + '｜公共，政治・経済'; $('h1').textContent = l.title; $('bt').textContent = parts[l.p].title;
+    nav.querySelectorAll('[aria-current]').forEach((a) => a.removeAttribute('aria-current')); const a = $('pl-' + id); a.setAttribute('aria-current', 'page');
+    openGroup(l.p, true); if (wide.matches) { const r = a.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 40) a.scrollIntoView({ block: first ? 'center' : 'nearest' }); }
+    const pr = all[k - 1], nx = all[k + 1];
+    $('pn').innerHTML = (pr ? `<a href="#${pr.id}"><small>前の単元</small>${esc(pr.title)}</a>` : '') + (nx ? `<a class="nx" href="#${nx.id}"><small>次の単元</small>${esc(nx.title)}</a>` : '');
+    paintMarks(); drawer(false); scrollTo(0, 0);
+    const box = $('txt');
+    if (!bodies.has(id)) {
+      box.innerHTML = '<p class="wait">読み込んでいます…</p>';
+      try { await load(l.p); } catch (e) { if (me === seq) { box.innerHTML = `<p>本文を読み込めませんでした（${esc(code(e))}）。ネット接続を確認してください。</p><p><button class="read" id="again">もう一度読み込む</button></p>`; $('again').addEventListener('click', () => show(id)); } return; }
+      if (me !== seq) return;
+    }
+    box.innerHTML = bodies.get(id) || '<p>この単元の本文がありません。</p>';
+    for (const t of box.querySelectorAll('table')) { const n = t.rows[0].cells.length; if (n < 3) continue; const short = [...t.tBodies[0].querySelectorAll('td, th')].every((c) => c.textContent.length <= 10); t.classList.add(short && n < 5 ? 'grid' : 'stk'); }
+    if (!first) $('h1').focus({ preventScroll: true });
+    prefetch();
+  }
+  let pre = false;
+  async function prefetch() { if (pre) return; pre = true; for (const p of parts) { try { await load(p.i); } catch (e) { pre = false; return; } } }
+
+  $('rd').addEventListener('click', () => { marks.set(cur.id, { on: !isRead(cur.id), t: Math.floor(Date.now() / 1000) }); ls.set(MARK, pack()); paintMarks(); push(); });
+  $('so').addEventListener('click', signOut); $('imp').addEventListener('click', () => gateImport(true));
+  const fromHash = () => { const h = location.hash.slice(1); return at.has(h) ? h : null; };
+  addEventListener('hashchange', () => { if (!$('txt')) return; const id = fromHash(); if (id && (!cur || cur.id !== id)) show(id); });
+  const id0 = fromHash() || (at.has(ls.get(LAST)) ? ls.get(LAST) : all[0].id);
+  if (!fromHash()) history.replaceState(null, '', '#' + id0);
+  show(id0, true);
+}
+
+async function boot() {
+  if (!window.firebase || !firebase.initializeApp) { gateFail('ログイン機能を読み込めませんでした。ネット接続を確認してください。'); return; }
+  const app = firebase.initializeApp(window.FIREBASE_CONFIG); auth = app.auth(); fs = app.firestore();
+  try { await fs.enablePersistence({ synchronizeTabs: true }); } catch (e) { /* 端末に控えを置けないときは、毎回サーバーから読む */ }
+  let on = false;
+  auth.onAuthStateChanged(async (u) => {
+    if (on) { if (!u && !leaving) location.reload(); return; }
+    if (!u) { gateLogin(); return; }
+    on = true; gate('<p>教材を読み込んでいます…</p>');
+    try { const s = await fs.collection('content').doc(META).get(); if (s.exists && s.data().app === APP) start(u, s.data()); else gateImport(false); }
+    catch (e) { if (code(e) === 'permission-denied') gateDenied(u); else gateFail('教材を読み込めませんでした（' + code(e) + '）。ネット接続を確認してください。', true); }
+  });
+}
+boot();
+})();
+</script>
+</body>
+</html>
