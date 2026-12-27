@@ -49,7 +49,7 @@ a { color: var(--blue); }
 .pill svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .pill[aria-current] svg { color: var(--blue); }
 .sfoot { margin-top: 20px; padding: 14px 4px 0; border-top: 1px solid rgba(255,255,255,.22); display: grid; justify-items: start; gap: 2px; }
-.sfoot button { min-height: 40px; padding: 0; border: 0; background: none; color: #fff; font-size: 13.5px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.sfoot button, .sfoot a { display: inline-flex; align-items: center; min-height: 40px; padding: 0; border: 0; background: none; color: #fff; font-size: 13.5px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- 右の本文 ---------- */
 .main { margin-left: var(--side); padding: 48px 40px calc(80px + env(safe-area-inset-bottom)) 64px; min-height: 100vh; }
@@ -125,6 +125,16 @@ figcaption { margin-top: 6px; font-size: 14px; line-height: 1.7; color: var(--in
 .read svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .read .ck { visibility: hidden; } .read[aria-pressed="true"] .ck { visibility: visible; }
 .read[aria-pressed="true"] { background: var(--blue); color: #fff; }
+/* 用語の暗記帳へ */
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.yg { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 7px 24px 7px 20px; border: 2px solid var(--blue); border-radius: 10px; background: var(--blue); color: #fff; font-size: 17px; font-weight: 700; line-height: 1.45; text-decoration: none; }
+.yg:hover { background: var(--pill); border-color: var(--pill); }
+.yg svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.yg small { display: block; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+/* 暗記帳のカードから来たときの、その用語の場所 */
+.txt .hit { padding: 1px 0; border-radius: 3px; background: #FFE58F; box-shadow: 0 0 0 2px #FFE58F; color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.txt b.hit { color: #B00D18; }
+.txt text.hit { fill: #B00D18; font-weight: 700; }
 .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--rule); }
 .pn a { display: block; padding: 14px 20px; border-radius: 10px; background: var(--pale-2); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 16px; line-height: 1.6; }
 .pn a:hover { background: var(--pale); }
@@ -174,7 +184,7 @@ figcaption { margin-top: 6px; font-size: 14px; line-height: 1.7; color: var(--in
   .stk td[data-h]::before { content: attr(data-h); font-size: 13px; line-height: 1.6; padding-top: 3px; color: var(--ink-2); }
   .grid { font-size: 15px; } .grid th, .grid td { padding: 9px 6px; }
   .pn { grid-template-columns: 1fr; } .pn .nx { grid-column: 1; order: -1; }
-  .read { width: 100%; justify-content: center; }
+  .read, .yg { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media print { .side, .bar, .shade, .acts, .pn { display: none !important; } .main { margin: 0; padding: 0; } body { font-size: 11pt; } .txt h2 { break-after: avoid; } .fig, .tw, .box, .note, .add, .sum { break-inside: avoid; } }
@@ -284,10 +294,10 @@ function start(u, meta) {
 
   root.innerHTML = `<div class="bar"><button id="mb" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>メニュー</button><span id="bt"></span></div>
     <aside class="side" id="side" aria-label="単元のメニュー"><div class="brand"><strong>公共，政治・経済</strong><span id="pg"></span></div><nav id="nav"></nav>
-      <div class="sfoot"><button id="imp">教材ファイルを入れかえる</button><button id="so">ログアウト</button></div></aside>
+      <div class="sfoot"><a id="yga" href="../jukugo1084/#deck-kokyo-yogo" hidden>用語の暗記帳を開く</a><button id="imp">教材ファイルを入れかえる</button><button id="so">ログアウト</button></div></aside>
     <div class="shade" id="shade" hidden></div>
     <main class="main" id="main"><article class="art"><h1 id="h1" tabindex="-1"></h1><div class="txt" id="txt"></div>
-      <div class="acts"><button class="read" id="rd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path class="ck" d="M7.5 12.5l3 3 6-7"/></svg><span>読んだ</span></button></div><nav class="pn" id="pn" aria-label="前後の単元"></nav></article></main>`;
+      <div class="acts"><a class="yg" id="yg" href="../jukugo1084/#deck-kokyo-yogo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="3.5" width="13" height="15" rx="2.5"/><path d="M3.5 7.5v11a2.5 2.5 0 0 0 2.5 2.5h10"/></svg><span>この単元の用語を覚える<small id="ygn"></small></span></a><button class="read" id="rd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path class="ck" d="M7.5 12.5l3 3 6-7"/></svg><span>読んだ</span></button></div><nav class="pn" id="pn" aria-label="前後の単元"></nav></article></main>`;
 
   // 読んだ印。単元ごとに「いつ・どちらにしたか」を持ち、新しいほうを正しいとする
   const marks = new Map();
@@ -314,7 +324,27 @@ function start(u, meta) {
     }
     $('pg').textContent = `読んだ単元 ${sum} / ${all.length}`;
     if (cur) { const on = isRead(cur.id); $('rd').setAttribute('aria-pressed', on); }
+    paintTerms();
   }
+
+  // 用語の暗記帳（jukugo1084 の「公共・政経 用語」）。登録されていれば、単元の終わりに行き先と覚えた数を出す
+  const DECK = 'kokyo-yogo', terms = new Map(); let known = '';
+  function paintTerms() {
+    const x = cur && terms.get(cur.id); if (!$('yg')) return;
+    $('yga').hidden = !terms.size; $('yg').hidden = !x; if (!x) return;
+    let k = 0; for (let i = x[0]; i < x[0] + x[1]; i++) if (known[i] === '2') k++;
+    $('yg').href = '../jukugo1084/#deck-' + DECK + '/' + cur.id;
+    $('ygn').textContent = k === x[1] ? `${x[1]}語 すべて覚えた` : k ? `${x[1]}語のうち ${k}語を覚えた` : `${x[1]}語`;
+  }
+  (async () => {
+    try {
+      const ix = await fs.collection('content').doc('index').get(), d = ix.exists && (ix.data().decks || []).find((x) => x && x.id === DECK);
+      if (!d || typeof d.units !== 'string') return;
+      let n = 0; for (const x of d.units.split(',')) { const m = /^([a-z0-9_]+):(\d+)$/.exec(x); if (!m) return; if (at.has(m[1]) && +m[2]) terms.set(m[1], [n, +m[2]]); n += +m[2]; }
+      paintTerms();
+      fs.collection('users').doc(u.uid).collection('decks').doc(DECK).onSnapshot((p) => { const v = p.exists ? p.data().s : ''; known = typeof v === 'string' ? v : ''; paintTerms(); }, () => {});
+    } catch (e) { /* 読むのに必要なものではないので、出さないだけにする */ }
+  })();
 
   // スマホの引き出しメニュー
   const side = $('side'), mb = $('mb');
@@ -337,7 +367,26 @@ function start(u, meta) {
     pend.set(i, p); p.catch(() => pend.delete(i)); return p;
   }
   let cur = null, seq = 0;
-  async function show(id, first) {
+  // 本文の中から用語の場所を探す。赤字そのもの → その言葉をふくむ赤字 → ふつうの文字 の順
+  const flat = (t) => t.replace(/\s+/g, '');
+  function place(word) {
+    const w = flat(word), box = $('txt'); if (!w) return null;
+    const b = [...box.querySelectorAll('b')], hit = b.find((x) => flat(x.textContent) === w) || b.find((x) => flat(x.textContent).includes(w)); if (hit) return hit;
+    const c = [...box.querySelectorAll('h2, h3, p, li, th, td, figcaption, text')].filter((x) => flat(x.textContent).includes(w)), el = c.find((x) => !c.some((y) => y !== x && x.contains(y)));
+    if (!el) return null;
+    for (const it = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); it.nextNode();) { // 1つづきの文字なら、その言葉だけを囲む
+      const k = it.currentNode.data.indexOf(word); if (k < 0 || el.closest('svg')) continue;
+      const r = document.createRange(), m = document.createElement('mark'); r.setStart(it.currentNode, k); r.setEnd(it.currentNode, k + word.length); r.surroundContents(m); return m;
+    }
+    return el;
+  }
+  function seek(word) {
+    const me = seq, el = place(word); if (!el) return;
+    $('txt').querySelectorAll('.hit').forEach((x) => x.classList.remove('hit')); el.classList.add('hit');
+    const go = () => { el.scrollIntoView({ block: 'center' }); return Math.round(scrollY); }; let y = go();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (me === seq && Math.round(scrollY) === y) y = go(); }); // 文字の形が変わって場所がずれたとき
+  }
+  async function show(id, first, word) {
     const k = at.get(id), l = all[k], me = ++seq; cur = l; ls.set(LAST, id);
     document.title = l.title + '｜公共，政治・経済'; $('h1').textContent = l.title; $('bt').textContent = parts[l.p].title;
     nav.querySelectorAll('[aria-current]').forEach((a) => a.removeAttribute('aria-current')); const a = $('pl-' + id); a.setAttribute('aria-current', 'page');
@@ -348,12 +397,13 @@ function start(u, meta) {
     const box = $('txt');
     if (!bodies.has(id)) {
       box.innerHTML = '<p class="wait">読み込んでいます…</p>';
-      try { await load(l.p); } catch (e) { if (me === seq) { box.innerHTML = `<p>本文を読み込めませんでした（${esc(code(e))}）。ネット接続を確認してください。</p><p><button class="read" id="again">もう一度読み込む</button></p>`; $('again').addEventListener('click', () => show(id)); } return; }
+      try { await load(l.p); } catch (e) { if (me === seq) { box.innerHTML = `<p>本文を読み込めませんでした（${esc(code(e))}）。ネット接続を確認してください。</p><p><button class="read" id="again">もう一度読み込む</button></p>`; $('again').addEventListener('click', () => show(id, false, word)); } return; }
       if (me !== seq) return;
     }
     box.innerHTML = bodies.get(id) || '<p>この単元の本文がありません。</p>';
     for (const t of box.querySelectorAll('table')) { const n = t.rows[0].cells.length; if (n < 3) continue; const short = [...t.tBodies[0].querySelectorAll('td, th')].every((c) => c.textContent.length <= 10); t.classList.add(short && n < 5 ? 'grid' : 'stk'); }
     if (!first) $('h1').focus({ preventScroll: true });
+    if (word) seek(word);
     prefetch();
   }
   let pre = false;
@@ -361,11 +411,17 @@ function start(u, meta) {
 
   $('rd').addEventListener('click', () => { marks.set(cur.id, { on: !isRead(cur.id), t: Math.floor(Date.now() / 1000) }); ls.set(MARK, pack()); paintMarks(); push(); });
   $('so').addEventListener('click', signOut); $('imp').addEventListener('click', () => gateImport(true));
-  const fromHash = () => { const h = location.hash.slice(1); return at.has(h) ? h : null; };
-  addEventListener('hashchange', () => { if (!$('txt')) return; const id = fromHash(); if (id && (!cur || cur.id !== id)) show(id); });
+  // アドレスは #単元 か #単元/用語。用語は、その場所を出したあとでアドレスから外す
+  const fromHash = () => { const h = location.hash.slice(1).split('/')[0]; return at.has(h) ? h : null; };
+  const wordFromHash = () => {
+    const k = location.hash.indexOf('/'); if (k < 0 || !fromHash()) return '';
+    let w = ''; try { w = decodeURIComponent(location.hash.slice(k + 1)).slice(0, 120); } catch (e) { /* こわれたアドレスは、単元だけを使う */ }
+    history.replaceState(null, '', '#' + fromHash()); return w;
+  };
+  addEventListener('hashchange', () => { if (!$('txt')) return; const id = fromHash(), w = wordFromHash(); if (id && (!cur || cur.id !== id)) show(id, false, w); else if (id && w && bodies.has(id)) seek(w); });
   const id0 = fromHash() || (at.has(ls.get(LAST)) ? ls.get(LAST) : all[0].id);
   if (!fromHash()) history.replaceState(null, '', '#' + id0);
-  show(id0, true);
+  show(id0, true, wordFromHash());
 }
 
 async function boot() {
