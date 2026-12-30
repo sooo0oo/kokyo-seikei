@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1D3FA8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="年表">
+<title>年表で覚える 政治・経済</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D3FA8'/%3E%3Cpath d='M18 12v40' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='18' r='6' fill='%23fff'/%3E%3Ccircle cx='18' cy='32' r='6' fill='%23fff'/%3E%3Ccircle cx='18' cy='46' r='6' fill='%23fff'/%3E%3Crect x='30' y='14' width='22' height='8' rx='3' fill='%23fff'/%3E%3Crect x='30' y='28' width='22' height='8' rx='3' fill='%23F2A9B3'/%3E%3Crect x='30' y='42' width='22' height='8' rx='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #1D3FA8; --pill: #3856B3; --pill-2: #4865BC; --pale: #E8EDFB; --pale-2: #F4F6FD; --rule: #D3DCF2;
+  --ink: #161B2B; --ink-2: #4A5470; --red: #D01C2B; --veil: #F3B4BD; --veil-2: #EC9DA9; --shown: #FDEDEF;
+  --green: #14804A; --green-p: #E3F4EA; --amber: #FFF4DF; --amber-ink: #8A4B00;
+  --side: clamp(248px, 20vw, 288px);
+  --font: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font); font-size: 17px; line-height: 1.75; color: var(--ink); background: #fff; overflow-wrap: anywhere; line-break: strict; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+a { color: var(--blue); }
+:focus-visible { outline: 3px solid #FFB84D; outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* ---------- 左のメニュー ---------- */
+.side { position: fixed; inset: 0 auto 0 0; width: var(--side); background: var(--blue); color: #fff; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px calc(24px + env(safe-area-inset-bottom)); scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.35) transparent; z-index: 30; }
+.brand { padding: 32px 4px 16px; line-height: 1.5; }
+.brand strong { display: block; font-size: 18px; font-weight: 900; }
+.brand span { display: block; margin-top: 6px; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.mt { height: 8px; margin-top: 6px; border-radius: 4px; background: rgba(255,255,255,.24); overflow: hidden; }
+.mt i { display: block; height: 100%; width: 100%; border-radius: 4px; background: #8FE0B2; transform: scaleX(var(--p, 0)); transform-origin: 0 50%; transition: transform .25s ease; }
+.allq { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 50px; margin: 0 0 14px; padding: 8px 14px; border: 0; border-radius: 10px; background: #fff; color: var(--blue); font-size: 15.5px; font-weight: 700; line-height: 1.4; }
+.gh { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 46px; padding: 6px 4px; border: 0; border-radius: 8px; background: none; color: #fff; text-align: left; font-size: 15px; font-weight: 700; line-height: 1.45; }
+.gh span { flex: 1; }
+.gh::after { content: ""; width: 7px; height: 7px; margin: -3px 4px 0 2px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); flex: none; }
+.gh[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
+.items { list-style: none; margin: 2px 0 12px; padding: 0; display: grid; gap: 6px; }
+.pill { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 7px 12px 7px 16px; border-radius: 10px; background: var(--pill); color: #fff; font-size: 15px; font-weight: 700; line-height: 1.4; text-decoration: none; }
+.pill span { flex: 1; } .pill small { font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.pill[aria-current] { background: #fff; color: var(--ink); }
+.pill.full small { font-weight: 700; } .pill.full small::before { content: "✓ "; }
+.pill.full[aria-current] small { color: var(--green); }
+.sfoot { margin-top: 16px; padding: 12px 4px 0; border-top: 1px solid rgba(255,255,255,.22); display: grid; justify-items: start; gap: 0; }
+.sfoot button, .sfoot a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: #fff; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 右の本文 ---------- */
+.main { margin-left: var(--side); padding: 40px 40px calc(72px + env(safe-area-inset-bottom)) 48px; min-height: 100vh; }
+.art { max-width: 1020px; }
+.hd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; margin: 0 0 18px; }
+h1 { margin: 0; font-size: 30px; font-weight: 900; line-height: 1.35; color: var(--blue); text-wrap: balance; }
+h1:focus { outline: none; }
+.cnt { margin: 0; font-size: 15px; font-weight: 700; color: var(--green); font-variant-numeric: tabular-nums; }
+
+/* 流れの図 */
+.flow { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 12px 22px; margin: 8px 0 0; padding: 0; list-style: none; }
+.flow li { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; min-height: 72px; padding: 7px 6px 9px; border: 1px solid #B9C6E8; border-radius: 8px; background: var(--pale-2); text-align: center; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.flow li + li::before { content: ""; position: absolute; left: -16px; top: 50%; border: solid transparent; border-width: 6px 0 6px 9px; border-left-color: var(--blue); transform: translateY(-50%); }
+.flow small { font-size: 13.5px; font-weight: 700; color: var(--blue); } .flow .h { padding: 0 4px; }
+
+/* かくし方と操作 */
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--pale); }
+.sg { display: flex; align-items: center; gap: 10px; }
+.sg > span { flex: none; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.seg { display: flex; padding: 3px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px #B9C6E8; }
+.seg button { min-width: 44px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: none; font-size: 15px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.seg button[aria-checked="true"] { background: var(--red); color: #fff; }
+.seg button[data-m="n"][aria-checked="true"] { background: var(--ink-2); }
+.ops { display: flex; gap: 10px; margin-left: auto; }
+.op { min-height: 48px; padding: 0 18px; border: 2px solid var(--blue); border-radius: 10px; background: #fff; color: var(--blue); font-size: 15.5px; font-weight: 700; white-space: nowrap; }
+
+.op[aria-pressed="true"], .op.pri { background: var(--blue); color: #fff; } .op[disabled] { opacity: .45; cursor: default; }
+.hint { margin: 8px 2px 0; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+
+/* 行 */
+.sec { margin: 28px 0 0; } #bd > .sec:first-child { margin-top: 14px; }
+.sec h2 { margin: 0 0 4px; font-size: 19px; font-weight: 900; line-height: 1.5; } .sec h2 small { margin-left: 14px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.rows { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--blue); }
+.row { display: grid; grid-template-columns: 44px 100px minmax(0, 13.4em) minmax(0, 1fr) 76px; grid-template-areas: "ck yr ev ex an"; column-gap: 14px; align-items: center; padding: 9px 4px 9px 0; border-bottom: 1px solid var(--rule); }
+.yr { grid-area: yr; font-weight: 700; color: var(--blue); font-variant-numeric: tabular-nums; line-height: 1.5; }
+.tag { display: inline-block; padding: 0 7px; border-radius: 5px; font-size: 12.5px; font-weight: 700; line-height: 1.6; white-space: nowrap; }
+.yr .tag { display: table; margin-top: 1px; }
+.c-p { background: #E1E8FB; color: #1D3FA8; } .c-w { background: #EDE4FA; color: #5F2DA0; } .c-e { background: #FFEBD3; color: #8A4300; } .c-k { background: #DDF2E5; color: #0E6238; }
+.ev { grid-area: ev; font-weight: 700; line-height: 1.55; } .ev small { margin-left: 6px; font-size: 13.5px; font-weight: 500; color: var(--ink-2); }
+.ex { grid-area: ex; font-size: 16.5px; line-height: 1.75; text-wrap: pretty; }
+b { font-weight: 700; color: var(--red); }
+.an { grid-area: an; min-height: 44px; min-width: 72px; padding: 0 10px; border: 1.5px solid var(--red); border-radius: 9px; background: #fff; color: var(--red); font-size: 15px; font-weight: 700; white-space: nowrap; }
+ .an.on { border-color: #AEB7CC; color: var(--ink-2); }
+.ck { grid-area: ck; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; }
+.ck svg { width: 28px; height: 28px; fill: #fff; stroke: #8792AE; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .ck path { opacity: 0; }
+ .ck[aria-pressed="true"] svg { fill: var(--green); stroke: var(--green); } .ck[aria-pressed="true"] path { opacity: 1; stroke: #fff; stroke-width: 2.4; }
+
+/* かくした言葉 */
+.h { padding: 2px 4px; margin: 0 1px; border-radius: 5px; cursor: pointer; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: var(--shown); }
+.h:not(.on) { background: var(--veil); color: transparent !important; -webkit-user-select: none; user-select: none; }
+.h:not(.on) * { color: transparent !important; }
+@media (hover: hover) {
+  .h:not(.on):hover { background: var(--veil-2); }
+  .allq:hover { background: var(--pale); } .gh:hover { background: rgba(255,255,255,.08); } .pill:hover { background: var(--pill-2); }
+  .op:hover { background: var(--pale-2); } .op[aria-pressed="true"]:hover, .op.pri:hover { background: var(--pill); } .an:hover { background: var(--shown); } .ck:hover svg { stroke: var(--green); } .pn a:hover { background: var(--pale); }
+  .big:hover { background: #B51724; } .big.no:hover { background: var(--pale-2); } .big.yes:hover { background: #0F6B3D; } .big.bl:hover { background: var(--pill); }
+  .pill[aria-current]:hover { background: #fff; }
+}
+
+.box { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: start; margin: 16px 0 0; padding: 14px 16px; border-radius: 10px; background: var(--amber); font-size: 16.5px; line-height: 1.8; }
+.box > span { margin-top: 2px; padding: 0 10px; border-radius: 6px; background: var(--amber-ink); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.8; }
+.box.w, .box.c { background: var(--pale-2); } .box.w > span, .box.c > span { background: var(--blue); }
+.box p { margin: 0; } .box .an { grid-area: auto; }
+.box ol { margin: 0; padding: 0; list-style: none; } .box li { position: relative; } .box li + li { margin-top: 18px; } .box li + li::before { content: ""; position: absolute; left: 8px; top: -13px; width: 8px; height: 8px; border: solid var(--blue); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.gr { width: 100%; max-width: 640px; border-collapse: collapse; font-size: 16px; line-height: 1.6; } .gr th, .gr td { padding: 10px 8px; border-bottom: 1px solid var(--rule); text-align: center; font-weight: 400; } .gr th { font-weight: 700; } .gr thead th { background: var(--pale); border-bottom: 0; font-size: 15px; }
+.grh { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+
+.none { margin: 24px 0 0; padding: 26px 20px; border-radius: 12px; background: var(--green-p); text-align: center; font-weight: 700; } .none p { margin: 0 0 14px; }
+.end { display: flex; justify-content: center; margin: 28px 0 0; }
+.pn { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--rule); }
+.pn a { display: block; padding: 12px 18px; border-radius: 10px; background: var(--pale-2); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 16px; line-height: 1.6; }
+ .pn small { display: block; font-size: 13px; font-weight: 500; color: var(--ink-2); } .pn .nx { text-align: right; grid-column: 2; }
+
+/* 1問ずつ */
+.qz { position: fixed; inset: 0; z-index: 60; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--pale); }
+.qh { display: flex; align-items: center; gap: 14px; width: min(760px, 100%); margin: 0 auto; padding: calc(12px + env(safe-area-inset-top)) 16px 10px; }
+.qh button { flex: none; min-height: 44px; border: 0; border-radius: 10px; background: #fff; color: var(--blue); font-size: 14.5px; font-weight: 700; } #qx { padding: 0 14px; }
+#qs { padding: 0 12px; box-shadow: inset 0 0 0 1.5px #B9C6E8; color: var(--ink-2); } #qs[aria-pressed="true"] { background: var(--blue); color: #fff; box-shadow: none; }
+.qp { flex: 1; font-size: 14px; font-weight: 700; line-height: 1.5; text-align: center; font-variant-numeric: tabular-nums; }
+.qp .mt { margin-top: 3px; background: #fff; } .qp .mt i { background: var(--blue); }
+.qb { overflow-y: auto; width: min(760px, 100%); margin: 0 auto; padding: 6px 16px 16px; display: grid; }
+.qc { align-self: center; padding: 28px 28px 32px; border-radius: 16px; background: #fff; }
+.qc .yr { font-size: 26px; font-weight: 900; } .qc .ev { margin: 6px 0 14px; font-size: 25px; font-weight: 900; line-height: 1.6; } .qc .ev small { font-size: 16px; } .qc .ex { font-size: 19px; line-height: 1.95; }
+.qc .tag { margin: 0 0 10px; font-size: 13.5px; }
+.qf { display: grid; gap: 12px; width: min(760px, 100%); margin: 0 auto; padding: 10px 16px calc(18px + env(safe-area-inset-bottom)); }
+.qf.two { grid-template-columns: 1fr 1fr; }
+.big { min-height: 62px; border: 0; border-radius: 14px; background: var(--red); color: #fff; font-size: 19px; font-weight: 900; }
+.big.no { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 2px #9AA6C6; } .big.yes { background: var(--green); } .big.bl { background: var(--blue); }
+.qr { align-self: center; text-align: center; } .qr h2 { margin: 0 0 10px; font-size: 26px; font-weight: 900; color: var(--blue); } .qr p { margin: 0; font-size: 18px; } .qr strong { font-size: 30px; font-weight: 900; font-variant-numeric: tabular-nums; } .qr .g { color: var(--green); }
+
+/* スマホの上の帯 */
+.bar { display: none; }
+.shade { position: fixed; inset: 0; background: rgba(10, 18, 48, .5); z-index: 25; }
+
+/* ログイン・取りこみ */
+.gate { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: var(--pale); }
+.card { width: min(440px, 100%); padding: 36px 32px; border-radius: 16px; background: #fff; font-size: 16px; }
+.card h1 { margin: 0 0 12px; font-size: 25px; }
+.card p { margin: 0 0 16px; } .card label { display: block; margin: 14px 0 4px; font-weight: 700; font-size: 15px; }
+.card input[type=email], .card input[type=password] { width: 100%; height: 50px; padding: 0 14px; border: 1.5px solid #9AA6C6; border-radius: 10px; background: #fff; font-size: 16px; }
+.btn { width: 100%; min-height: 52px; margin-top: 22px; border: 0; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 700; font-size: 17px; }
+.btn[disabled] { opacity: .55; cursor: default; }
+.link { min-height: 44px; margin-top: 6px; padding: 0; border: 0; background: none; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; font-size: 15px; }
+.msg { min-height: 1.9em; margin: 14px 0 0 !important; font-weight: 700; } .uid { font-size: 14px; user-select: all; }
+.filein { display: block; margin-top: 8px; padding: 18px; border: 2px dashed #9AA6C6; border-radius: 12px; text-align: center; cursor: pointer; font-weight: 700 !important; color: var(--blue); }
+.filein input { position: absolute; width: 1px; height: 1px; opacity: 0; } .filein:focus-within { outline: 3px solid #FFB84D; outline-offset: 2px; }
+
+h1, .sec h2, .ev, .flow li, .pill, .pn a { word-break: auto-phrase; }
+@media (min-width: 981px) { .qz { grid-template-rows: auto auto auto; align-content: start; padding-top: min(7vh, 70px); overflow-y: auto; } .qb { min-height: 360px; overflow: visible; } }
+@media (min-width: 981px) and (max-width: 1180px) { .main { padding: 32px 24px 64px 28px; } .row { grid-template-columns: 44px 98px minmax(0, 11.2em) minmax(0, 1fr) 74px; column-gap: 10px; } .ops { margin-left: 0; } .flow li { font-size: 14px; } }
+@media (max-width: 980px) {
+  .bar { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 20; min-height: 54px; padding: env(safe-area-inset-top) 14px 0; background: var(--blue); color: #fff; }
+  .bar button { display: flex; align-items: center; gap: 9px; min-height: 44px; margin-left: -6px; padding: 0 12px 0 8px; border: 0; border-radius: 9px; background: var(--pill); color: #fff; font-size: 15px; font-weight: 700; }
+  .bar svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+  .bar span { flex: 1; min-width: 0; font-size: 14.5px; font-weight: 700; line-height: 1.4; text-align: right; font-variant-numeric: tabular-nums; }
+  .side { width: min(320px, 86vw); transform: translateX(-102%); visibility: hidden; transition: transform .2s ease, visibility 0s .2s; padding-top: env(safe-area-inset-top); }
+  .side.on { transform: none; visibility: visible; transition: transform .2s ease; }
+  .brand { padding: 20px 4px 14px; }
+  .main { margin-left: 0; padding: 18px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .hd { margin-bottom: 14px; } h1 { font-size: 24px; }
+  .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 18px; } .flow li { min-height: 66px; padding: 5px 3px 6px; font-size: 13.5px; } .flow small { font-size: 12.5px; } .flow li + li::before { left: -13px; border-width: 5px 0 5px 7px; }
+  .tools { padding: 12px; gap: 10px; } .sg { flex-wrap: wrap; width: 100%; gap: 4px; } .seg { width: 100%; } .seg button { flex: 1 1 auto; min-height: 44px; padding: 0 4px; font-size: 14.5px; }
+  .ops { width: 100%; gap: 8px; margin: 0; } .op { flex: 1; padding: 0 4px; font-size: 15px; }
+  .sec h2 small { display: block; margin: 0; }
+  .row { grid-template-columns: 44px minmax(0, 1fr) auto; grid-template-areas: "ck yr an" "ck ev ev" "ck ex ex"; column-gap: 8px; align-items: center; padding: 12px 0 14px; }
+  .ck { align-self: start; margin-left: -6px; } .yr { display: flex; align-items: center; gap: 10px; font-size: 16.5px; } .yr .tag { display: inline-block; margin: 0; }
+  .ev { margin-top: 2px; font-size: 18px; } .ex { margin-top: 2px; font-size: 16px; line-height: 1.8; }
+  .box { grid-template-columns: auto minmax(0, 1fr); font-size: 16px; } .box > p, .box > ol { grid-column: 1 / -1; grid-row: 2; } .box .an { justify-self: end; margin-top: -4px; }
+  .gr { font-size: 15.5px; } .gr thead th { font-size: 14.5px; }
+  .pn { grid-template-columns: 1fr; } .pn .nx { grid-column: 1; order: -1; }
+  .qc { padding: 22px 20px 26px; } .qc .yr { font-size: 23px; } .qc .ev { font-size: 23px; } .qc .ex { font-size: 18px; }
+}
+@media (max-width: 350px) { .seg button { font-size: 13px; } .op { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.nb { display: inline-block; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="app"><div class="gate"><p>読み込んでいます…</p></div></div>
+<script>
+/* Firebase の設定。だれが読み書きできるかは Firestore のルールとログインで決まり、この値だけでは中身を見られない */
+window.FIREBASE_CONFIG = {
+  "apiKey": "AIzaSyDDb2kydfvY2SqSw2EmE4wQIzCgiSjboMw",
+  "authDomain": "sokujyuku.firebaseapp.com",
+  "projectId": "sokujyuku",
+  "storageBucket": "sokujyuku.firebasestorage.app",
+  "messagingSenderId": "1022479978287",
+  "appId": "1:1022479978287:web:11dea0d56f95850eb15bda"
+};
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(() => {
+'use strict';
+const APP = 'nenpyo', TITLE = '年表で覚える 政治・経済';
+const root = document.getElementById('app'), $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const code = (e) => (e && e.code ? String(e.code).replace('firestore/', '') : '不明');
+const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 保存できなくても使える */ } } };
+let auth, fs;
+
+// ------------------------------------------------------------ ログイン
+function gate(inner) { document.title = TITLE; document.body.style.overflow = ''; root.innerHTML = `<div class="gate"><main class="card"><h1>${TITLE}</h1>${inner}</main></div>`; }
+function outButton() { const b = $('g-out'); if (b) b.addEventListener('click', signOut); }
+let leaving = false; // ログアウト中。控えを消し終わるまで、画面を読み込み直さない
+async function signOut() {
+  leaving = true;
+  try { await auth.signOut(); } catch (e) { /* 次へ進む */ }
+  try { await fs.terminate(); await fs.clearPersistence(); } catch (e) { /* 端末の控えがないだけ */ }
+  location.reload();
+}
+const AUTH = { 'auth/invalid-email': 'メールアドレスの形が正しくないようです。', 'auth/too-many-requests': '何度もまちがえたため、しばらく使えません。少し待ってからもう一度ためしてください。', 'auth/network-request-failed': 'ネットにつながっていないようです。', 'auth/user-disabled': 'このアカウントは使えません。' };
+const authMsg = (e) => AUTH[e && e.code] || 'メールアドレスかパスワードがちがうようです。';
+function gateLogin() {
+  gate(`<p>暗記帳と同じアカウントでログインすると開きます。</p>
+    <form id="lg" novalidate><label for="em">メールアドレス</label><input id="em" type="email" autocomplete="email" inputmode="email" spellcheck="false">
+    <label for="pw">パスワード</label><input id="pw" type="password" autocomplete="current-password">
+    <button class="btn" type="submit">ログイン</button><button class="link" type="button" id="fg">パスワードを忘れた</button><p class="msg" id="lm" role="status"></p></form>`);
+  const m = $('lm'), bs = $('lg').querySelectorAll('button');
+  const run = async (reset) => {
+    const em = $('em').value.trim(), pw = $('pw').value;
+    if (!em) { m.textContent = 'メールアドレスを入力してください。'; $('em').focus(); return; }
+    if (!reset && !pw) { m.textContent = 'パスワードを入力してください。'; $('pw').focus(); return; }
+    bs.forEach((b) => { b.disabled = true; }); m.textContent = 'お待ちください…';
+    try {
+      if (reset) { await auth.sendPasswordResetEmail(em); m.textContent = '登録済みのアドレスなら、再設定のメールが届きます。'; }
+      else await auth.signInWithEmailAndPassword(em, pw);
+    } catch (e) { m.textContent = authMsg(e); }
+    bs.forEach((b) => { b.disabled = false; });
+  };
+  $('lg').addEventListener('submit', (e) => { e.preventDefault(); run(false); });
+  $('fg').addEventListener('click', () => run(true));
+}
+function gateFail(t, out) {
+  gate(`<p>${esc(t)}</p><button class="btn" id="g-re">もう一度読み込む</button>${out ? '<button class="link" id="g-out">ログアウト</button>' : ''}`);
+  $('g-re').addEventListener('click', () => location.reload()); outButton();
+}
+function gateDenied(u) { gate(`<p><strong>${esc(u.email || 'このアカウント')}</strong> には、この教材を開く権限がありません。</p><p>アカウントID：<code class="uid">${esc(u.uid)}</code></p><button class="link" id="g-out">ログアウト</button>`); outButton(); }
+
+// ------------------------------------------------------------ 教材ファイルの取りこみ
+function checkFile(d) {
+  if (!d || d.app !== APP) throw new Error('この教材のファイルではないようです。');
+  if (!Array.isArray(d.rows) || !d.rows.length || !Array.isArray(d.themes) || !Array.isArray(d.decs) || typeof d.rev !== 'string') throw new Error('ファイルの中身が足りません。');
+  const ids = new Set();
+  for (const r of d.rows) { if (!Array.isArray(r) || r.length !== 6 || !/^[a-z0-9]{4}$/.test(r[0]) || ids.has(r[0]) || typeof r[1] !== 'string' || typeof r[2] !== 'number' || typeof r[3] !== 'string' || typeof r[4] !== 'string') throw new Error('ファイルの中身が正しくありません（' + (r && r[0]) + '）。'); ids.add(r[0]); }
+  const all = [...d.themes.flatMap((t) => t.b.filter((b) => b.k === 't').flatMap((b) => b.r)), ...d.decs.flatMap((x) => x.r)];
+  if (![...d.themes, ...d.decs].every((v) => /^[a-z0-9]+$/.test(v.id) && typeof v.title === 'string') || !all.every((i) => ids.has(i)) || all.length !== ids.size * 2) throw new Error('ファイルの中身が正しくありません。');
+  return d;
+}
+function gateImport(back) {
+  gate(`<p>${back ? '新しい教材ファイルを選ぶと、いまの内容と入れかわります。「覚えた」の記録は残ります。' : 'まだ教材が入っていません。教材ファイル（nenpyo.json）を選んでください。最初の1回だけの作業です。'}</p>
+    <label class="filein"><input type="file" id="fi" accept=".json,application/json">教材ファイルを選ぶ</label><p class="msg" id="im" role="status"></p>
+    ${back ? '<button class="link" id="bk">もどる</button>' : '<button class="link" id="g-out">ログアウト</button>'}`);
+  outButton(); if (back) $('bk').addEventListener('click', () => location.reload());
+  $('fi').addEventListener('change', async (e) => {
+    const f = e.target.files[0], m = $('im'); if (!f) return; e.target.disabled = true;
+    try {
+      let d; try { d = JSON.parse(await f.text()); } catch (x) { throw new Error('ファイルを読めませんでした。'); }
+      checkFile(d); m.textContent = '書きこんでいます…';
+      await fs.collection('content').doc(APP).set({ v: 1, app: APP, rev: d.rev, title: d.title || TITLE, t: Date.now(), d: JSON.stringify(d) });
+      m.textContent = '入りました。年表を開きます。'; setTimeout(() => location.reload(), 500);
+    } catch (x) { e.target.disabled = false; e.target.value = ''; m.textContent = x.code ? '書きこめませんでした（' + code(x) + '）。' : x.message; }
+  });
+}
+
+// ------------------------------------------------------------ 本体
+const MODES = [['r', '赤い言葉'], ['y', '年'], ['e', 'できごと'], ['n', 'かくさない']];
+const veil = (inner) => `<span class="h" role="button" tabindex="0" aria-label="かくした言葉">${inner}</span>`;
+/* 印のついた文字 → 表示。m: かくすもの */
+function rich(t, m) {
+  return esc(t).replace(/\{\{(.+?)\}\}/g, (_, x) => (m === 'y' ? veil(x) : x)).replace(/~~(.+?)~~/g, (_, x) => (m === 'e' ? veil(x) : x)).replace(/\[\[(.+?)\]\]/g, (_, x) => (m === 'r' ? veil(`<b>${x}</b>`) : `<b>${x}</b>`)).replace(/\(\((.+?)\)\)/g, '<small>$1</small>').replace(/\n/g, '<br>');
+}
+const OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.4l3.1 3.1 6-6.6"/></svg>';
+
+function start(u, D) {
+  const rows = new Map(D.rows.map(([id, y, k, e, x, t]) => [id, { id, y, k, e, x, t }])), n = rows.size;
+  const themes = new Map(D.themes.map((t) => [t.id, t]));
+  const views = [...D.themes.map((t) => ({ id: t.id, kind: 't', title: t.title, ids: t.b.filter((b) => b.k === 't').flatMap((b) => b.r), th: t })), ...D.decs.map((d) => ({ id: d.id, kind: 'd', title: d.title, ids: d.r }))];
+  const at = new Map(views.map((v, i) => [v.id, i]));
+  const PREF = 'nenpyo.prefs', MARK = 'nenpyo.mark.' + u.uid, wide = matchMedia('(min-width: 981px)');
+  const prefs = Object.assign({ m: 'r', only: false, mix: true, last: views[0].id }, (() => { try { return JSON.parse(ls.get(PREF)) || {}; } catch (e) { return {}; } })());
+  if (!MODES.some(([m]) => m === prefs.m)) prefs.m = 'r';
+  const keep = () => ls.set(PREF, JSON.stringify(prefs));
+
+  root.innerHTML = `<div class="bar"><button id="mb" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>メニュー</button><span id="bt"></span></div>
+    <aside class="side" id="side" aria-label="年表のメニュー"><div class="brand"><strong>${esc(D.title)}</strong><span id="pg"></span><div class="mt"><i id="pb"></i></div></div>
+      <button class="allq" id="aq">全部の中から1問ずつ</button><nav id="nav"></nav>
+      <div class="sfoot"><a href="../">読む教材を開く</a><a href="../../jukugo1084/">暗記帳を開く</a><button id="imp">教材ファイルを入れかえる</button><button id="so">ログアウト</button></div></aside>
+    <div class="shade" id="shade" hidden></div>
+    <main class="main" id="main"><article class="art"><header class="hd"><h1 id="h1" tabindex="-1"></h1><p class="cnt" id="cn"></p></header>
+      <div class="tools"><div class="sg"><span id="sl">かくすもの</span><div class="seg" role="radiogroup" aria-labelledby="sl">${MODES.map(([m, t]) => `<button role="radio" data-m="${m}">${t}</button>`).join('')}</div></div>
+        <div class="ops"><button class="op" id="al">全部見る</button><button class="op" id="on">まだの行だけ</button><button class="op pri" id="go">1問ずつ出す</button></div></div>
+      <p class="hint" id="hi"></p><div id="bd"></div><nav class="pn" id="pn" aria-label="前後の表"></nav></article></main>`;
+
+  // 覚えた印。行ごとに「いつ・どちらにしたか」を持ち、新しいほうを正しいとする（時刻は2026年の初めからの秒）
+  const T0 = 1767193200, now = () => Math.floor(Date.now() / 1000) - T0;
+  const marks = new Map();
+  const absorb = (s) => { let ch = false; for (const x of String(s || '').split(',')) { const m = /^([a-z0-9]{4})([+-])([0-9a-z]+)$/.exec(x); if (!m || !rows.has(m[1])) continue; const t = parseInt(m[3], 36), o = marks.get(m[1]); if (!o || t > o.t) { marks.set(m[1], { on: m[2] === '+', t }); ch = true; } } return ch; };
+  const pack = () => [...marks].map(([k, v]) => k + (v.on ? '+' : '-') + v.t.toString(36)).sort().join(',');
+  const known = (id) => !!(marks.get(id) && marks.get(id).on);
+  absorb(ls.get(MARK));
+  const ref = fs.collection('users').doc(u.uid).collection('decks').doc(APP); let timer = 0;
+  const push = () => { clearTimeout(timer); timer = setTimeout(send, 1200); };
+  const send = () => { clearTimeout(timer); timer = 0; ref.set({ v: 1, n, s: pack(), t: Date.now() }).catch(() => { /* 端末には残っている。次に開いたときに送る */ }); };
+  addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && timer) send(); });
+  ref.onSnapshot((d) => { const s = String((d.exists && d.data().s) || ''); if (absorb(s)) { ls.set(MARK, pack()); paintMarks(); } if (marks.size && pack() !== s.split(',').sort().join() && !(d.metadata && d.metadata.hasPendingWrites)) push(); }, () => {});
+  const setMark = (id, on) => { if (known(id) === on && marks.has(id)) return; marks.set(id, { on, t: Math.max(now(), marks.has(id) ? marks.get(id).t + 1 : 0) }); ls.set(MARK, pack()); paintMarks(); push(); };
+
+  // メニュー
+  const nav = $('nav'), GR = [['テーマ別', 't'], ['年の順', 'd']];
+  nav.innerHTML = GR.map(([t, k], i) => `<section><button class="gh" id="gh${i}" aria-expanded="false" aria-controls="gl${i}"><span>${t}</span></button><ul class="items" id="gl${i}" hidden>${views.filter((v) => v.kind === k).map((v) => `<li><a class="pill" id="pl-${v.id}" href="#${v.id}"><span>${esc(v.title)}</span><small></small></a></li>`).join('')}</ul></section>`).join('');
+  const openGroup = (i, on) => { $('gh' + i).setAttribute('aria-expanded', on); $('gl' + i).hidden = !on; };
+  GR.forEach((_, i) => { $('gh' + i).addEventListener('click', () => openGroup(i, $('gl' + i).hidden)); });
+  let cur = null;
+  function paintMarks() {
+    let sum = 0; for (const id of rows.keys()) if (known(id)) sum++;
+    for (const v of views) { const k = v.ids.filter(known).length, a = $('pl-' + v.id); a.lastElementChild.textContent = `${k}/${v.ids.length}`; a.classList.toggle('full', k === v.ids.length); }
+    $('pg').textContent = $('bt').textContent = `覚えた ${sum} / ${n}`; $('pb').style.setProperty('--p', sum / n);
+    if (!cur) return;
+    $('cn').textContent = `覚えた ${cur.ids.filter(known).length} / ${cur.ids.length}`;
+    for (const b of $('bd').querySelectorAll('.ck')) b.setAttribute('aria-pressed', known(b.dataset.id));
+  }
+
+  // スマホの引き出しメニュー
+  const side = $('side'), mb = $('mb');
+  const drawer = (on) => {
+    if (!$('shade')) return; // 取りこみの画面に切りかわったあと
+    side.classList.toggle('on', on); $('shade').hidden = !on; mb.setAttribute('aria-expanded', on); $('main').inert = on; document.body.style.overflow = on ? 'hidden' : '';
+    if (on) { const c = nav.querySelector('[aria-current]'); if (c) { c.scrollIntoView({ block: 'center' }); c.focus({ preventScroll: true }); } } else if (!wide.matches && side.contains(document.activeElement)) mb.focus();
+  };
+  mb.addEventListener('click', () => drawer(!side.classList.contains('on'))); $('shade').addEventListener('click', () => drawer(false));
+  wide.addEventListener('change', () => drawer(false));
+
+  // 行と、まとまりの表示
+  const yearOf = (r, m) => (m === 'y' ? veil(esc(r.y)) : esc(r.y)), eventOf = (r, m) => (m === 'e' ? veil(rich(r.e, 'n')) : rich(r.e, m));
+  const tagOf = (r) => { const t = themes.get(r.t); return `<span class="tag c-${esc(t.cat)}">${esc(t.short)}</span>`; };
+  const ansBtn = '<button class="an">答え</button>';
+  const rowHtml = (r, m, tag) => { const y = yearOf(r, m), e = eventOf(r, m), x = rich(r.x, m); return `<li class="row" id="r-${r.id}"><span class="yr"><span>${y}</span>${tag ? tagOf(r) : ''}</span><span class="ev">${e}</span><span class="ex">${x}</span>${/class="h"/.test(y + e + x) ? ansBtn : ''}<button class="ck" data-id="${r.id}" aria-label="覚えた" aria-pressed="${known(r.id)}">${OK}</button></li>`; };
+  const list = (ids, m, tag) => `<ul class="rows">${ids.map((i) => rowHtml(rows.get(i), m, tag)).join('')}</ul>`;
+  const withAns = (h) => (/class="h"/.test(h) ? ansBtn : '');
+  function flowHtml(f, m) { return `<section class="sec gb"><div class="grh"><h2>流れの確認</h2>${m === 'n' ? '' : ansBtn}</div><ol class="flow" style="--n:${f.length}">${f.map(([y, t]) => `<li><small>${m === 'y' ? veil(y + '年') : y + '年'}</small><span>${m === 'r' || m === 'e' ? veil(esc(t)) : m === 'y' ? esc(t).replace(/^(\d\d)(?=年体制)/, veil('$1')) : esc(t)}</span></li>`).join('')}</ol></section>`; }
+  function blockHtml(b, m, pick) {
+    if (b.k === 't') { const ids = pick(b.r); return ids.length ? `<section class="sec">${b.h ? `<h2>${esc(b.h)}${b.s ? `<small>${esc(b.s)}</small>` : ''}</h2>` : ''}${list(ids, m, false)}</section>` : ''; }
+    if (b.k === 'n' || b.k === 'w') { const h = rich(b.t, m); return `<div class="box ${b.k}"><span>${b.k === 'n' ? '注意' : '言葉'}</span><p>${h}</p>${withAns(h)}</div>`; }
+    if (b.k === 'c') return `<div class="box c"><span>${esc(b.h)}</span><ol>${b.r.map((x) => `<li>${rich(x, m)}</li>`).join('')}</ol></div>`;
+    const [hd, ...bd] = b.r, body = bd.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${rich(c, m)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('');
+    return `<section class="sec gb"><div class="grh"><h2>${esc(b.h)}</h2>${withAns(body)}</div><table class="gr"><thead><tr>${hd.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></section>`;
+  }
+  const HINT = { r: '色のついた所か「答え」を押すと、答えが出ます。左の○は「覚えた」の印です。', y: '色のついた所か「答え」を押すと、年が出ます。左の○は「覚えた」の印です。', e: '色のついた所か「答え」を押すと、できごとの名前が出ます。左の○は「覚えた」の印です。', n: '何もかくしていません。上のボタンで、かくすものを選べます。' };
+  function paint() {
+    const m = prefs.m, pick = (ids) => (prefs.only ? ids.filter((i) => !known(i)) : ids), left = pick(cur.ids).length;
+    for (const b of root.querySelectorAll('.seg button')) { const on = b.dataset.m === m; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; }
+    $('on').setAttribute('aria-pressed', prefs.only); $('hi').textContent = HINT[m];
+    $('bd').innerHTML = !left ? '<div class="none"><p>この表の行は、全部覚えました。</p><button class="op" id="sh">全部の行を出す</button></div>'
+      : (cur.kind === 't' ? cur.th.b.map((b) => (prefs.only && b.k !== 't' ? '' : blockHtml(b, m, pick))).join('') + (prefs.only ? '' : flowHtml(cur.th.flow, m)) : `<section class="sec">${list(pick(cur.ids), m, true)}</section>`) + (m === 'n' ? '' : '<div class="end"><button class="op" id="rh">もう一度かくして、上から</button></div>');
+    if (!left) $('sh').addEventListener('click', () => { prefs.only = false; keep(); paint(); });
+    if ($('rh')) $('rh').addEventListener('click', () => { for (const h of root.querySelectorAll('.art .h.on')) flip(h, false); syncAll(); scrollTo(0, 0); $('h1').focus({ preventScroll: true }); });
+    syncAll(); paintMarks();
+  }
+
+  // かくす・見せる
+  function flip(h, on) { h.classList.toggle('on', on); if (on) h.removeAttribute('aria-label'); else h.setAttribute('aria-label', 'かくした言葉'); }
+  const area = (el) => el.closest('.row, .box, .gb');
+  function sync(a) { const b = a && a.querySelector('.an'); if (!b) return; const done = !a.querySelector('.h:not(.on)'); b.textContent = done ? 'かくす' : '答え'; b.classList.toggle('on', done); }
+  function syncAll(deep = true) {
+    if (deep) root.querySelectorAll('.art .row, .art .box, .art .gb').forEach(sync);
+    const all = root.querySelectorAll('.art .h'), hid = root.querySelectorAll('.art .h:not(.on)').length; $('al').disabled = !all.length; $('al').textContent = all.length && !hid ? '全部かくす' : '全部見る';
+  }
+  const tapWord = (h) => { flip(h, !h.classList.contains('on')); const a = area(h); if (a) sync(a); if (h.closest('.art')) syncAll(false); };
+  root.addEventListener('click', (e) => {
+    const h = e.target.closest('.h'); if (h) { if (h.closest('.qz')) qTap(h); else tapWord(h); return; }
+    const an = e.target.closest('.an'); if (an) { const a = area(an), on = !!a.querySelector('.h:not(.on)'); a.querySelectorAll('.h').forEach((x) => flip(x, on)); sync(a); syncAll(false); return; }
+    const ck = e.target.closest('.ck'); if (ck) setMark(ck.dataset.id, !known(ck.dataset.id));
+  });
+  root.addEventListener('keydown', (e) => { const h = (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.h'); if (h) { e.preventDefault(); e.stopPropagation(); if (h.closest('.qz')) qTap(h); else tapWord(h); } });
+  $('al').addEventListener('click', () => { const on = !!root.querySelector('.art .h:not(.on)'); root.querySelectorAll('.art .h').forEach((h) => flip(h, on)); syncAll(); });
+  $('on').addEventListener('click', () => { prefs.only = !prefs.only; keep(); paint(); });
+  const seg = root.querySelector('.seg');
+  const setMode = (m) => { if (prefs.m === m) return; prefs.m = m; keep(); paint(); };
+  seg.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
+  seg.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const i = MODES.findIndex(([m]) => m === prefs.m); setMode(MODES[(i + d + MODES.length) % MODES.length][0]); seg.querySelector('[aria-checked="true"]').focus(); });
+
+  // 表を開く
+  function show(id, first) {
+    const k = at.get(id); cur = views[k]; prefs.last = id; keep();
+    document.title = cur.title + '｜' + TITLE; $('h1').textContent = cur.title;
+    nav.querySelectorAll('[aria-current]').forEach((a) => a.removeAttribute('aria-current')); const a = $('pl-' + id); a.setAttribute('aria-current', 'page');
+    openGroup(cur.kind === 't' ? 0 : 1, true); if (wide.matches) { const r = a.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 40) a.scrollIntoView({ block: first ? 'center' : 'nearest' }); }
+    const pr = views[k - 1] && views[k - 1].kind === cur.kind && views[k - 1], nx = views[k + 1] && views[k + 1].kind === cur.kind && views[k + 1];
+    $('pn').innerHTML = (pr ? `<a href="#${pr.id}"><small>前</small>${esc(pr.title)}</a>` : '') + (nx ? `<a class="nx" href="#${nx.id}"><small>次</small>${esc(nx.title)}</a>` : '');
+    paint(); drawer(false); scrollTo(0, 0); if (!first) $('h1').focus({ preventScroll: true });
+  }
+
+  // ------------------------------------------------------------ 1問ずつ
+  let Q = null;
+  const has = (r, m) => m !== 'r' || /\[\[/.test(r.e + r.x);
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function openQuiz(ids, title) {
+    const m = prefs.m === 'n' ? 'e' : prefs.m; let use = ids.filter((i) => has(rows.get(i), m)); const yet = use.filter((i) => !known(i)); if (prefs.only && yet.length) use = yet; if (!use.length) return;
+    const back = document.activeElement;
+    Q = { m, q: [], i: 0, ok: 0, no: [], back }; history.pushState({ quiz: 1 }, ''); document.body.style.overflow = 'hidden';
+    const d = document.createElement('div'); d.className = 'qz'; d.id = 'qz'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', '1問ずつ：' + title);
+    d.innerHTML = `<div class="qh"><button id="qx">終わる</button><div class="qp"><span id="qn"></span><div class="mt"><i id="qi"></i></div></div><button id="qs" aria-pressed="${prefs.mix}">まぜる</button></div><div class="qb" id="qb"></div><div class="qf" id="qf"></div>`;
+    root.appendChild(d); for (const x of [side, $('main'), root.querySelector('.bar')]) x.inert = true;
+    $('qx').addEventListener('click', () => history.back());
+    $('qs').addEventListener('click', () => { prefs.mix = !prefs.mix; keep(); $('qs').setAttribute('aria-pressed', prefs.mix); Q.q = [...Q.q.slice(0, Q.i), ...order(Q.q.slice(Q.i))]; card(); });
+    deal(use);
+  }
+  const order = (ids) => (prefs.mix ? shuffle([...ids]) : [...ids].sort((a, b) => rows.get(a).k - rows.get(b).k));
+  function deal(ids) { Q.q = order(ids); Q.i = 0; Q.ok = 0; Q.no = []; card(); }
+  function card() {
+    const N = Q.q.length, end = Q.i >= N; $('qn').textContent = end ? `${N}問 おわり` : `${Q.i + 1} / ${N}`; $('qi').style.setProperty('--p', Q.i / N); $('qs').hidden = end;
+    if (end) {
+      $('qb').innerHTML = `<div class="qr" tabindex="-1" id="qe"><h2>${N}問 おわり</h2><p>覚えた <strong class="g">${Q.ok}</strong> 問　／　まだ <strong>${Q.no.length}</strong> 問</p></div>`;
+      $('qf').className = 'qf' + (Q.no.length ? ' two' : ''); $('qf').innerHTML = (Q.no.length ? `<button class="big" id="q1"><span class="nb">まだの${Q.no.length}問を、</span><span class="nb">もう一度</span></button>` : '') + '<button class="big bl" id="q2">年表にもどる</button>';
+      if (Q.no.length) $('q1').addEventListener('click', () => deal([...Q.no])); $('q2').addEventListener('click', () => history.back()); $('qe').focus({ preventScroll: true }); return;
+    }
+    const r = rows.get(Q.q[Q.i]); $('qb').innerHTML = `<div class="qc" id="qc" tabindex="-1">${tagOf(r)}<div class="yr">${yearOf(r, Q.m)}</div><div class="ev">${eventOf(r, Q.m)}</div><div class="ex">${rich(r.x, Q.m)}</div></div>`; $('qb').scrollTop = 0;
+    Q.open = false; $('qf').className = 'qf'; $('qf').innerHTML = '<button class="big" id="qa">答えを見る</button>'; $('qa').addEventListener('click', reveal); $('qa').focus({ preventScroll: true });
+  }
+  function reveal() {
+    if (!Q || Q.open || Q.i >= Q.q.length) return; Q.open = true; $('qc').querySelectorAll('.h').forEach((h) => flip(h, true));
+    $('qf').className = 'qf two'; $('qf').innerHTML = '<button class="big no" id="q0">まだ</button><button class="big yes" id="q1">覚えた</button>';
+    $('q0').addEventListener('click', () => judge(false)); $('q1').addEventListener('click', () => judge(true)); $('qc').focus({ preventScroll: true });
+  }
+  function judge(on) { if (!Q || !Q.open) return; const id = Q.q[Q.i]; Q.open = false; if (on) Q.ok++; else Q.no.push(id); if (on || known(id)) setMark(id, on); Q.i++; card(); }
+  function qTap(h) { if (Q.open) return; flip(h, true); if (!$('qc').querySelector('.h:not(.on)')) reveal(); }
+  function closeQuiz() { if (!Q) return; const b = Q.back; Q = null; $('qz').remove(); for (const x of [side, $('main'), root.querySelector('.bar')]) x.inert = false; document.body.style.overflow = ''; const y = scrollY; paint(); scrollTo(0, y); if (b && b.isConnected) b.focus({ preventScroll: true }); }
+  addEventListener('popstate', () => { if (Q) closeQuiz(); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (Q) history.back(); else if (side.classList.contains('on')) drawer(false); return; }
+    if (!Q || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return; const onBtn = e.target.closest && e.target.closest('button');
+    if ((e.key === ' ' || e.key === 'Enter') && !onBtn && Q.i < Q.q.length && !Q.open) { e.preventDefault(); reveal(); }
+    else if (Q.open && e.key === 'ArrowLeft') { e.preventDefault(); judge(false); } else if (Q.open && e.key === 'ArrowRight') { e.preventDefault(); judge(true); }
+  });
+  $('go').addEventListener('click', () => openQuiz(cur.ids, cur.title));
+  $('aq').addEventListener('click', () => { drawer(false); openQuiz([...rows.keys()], '全部'); });
+
+  $('so').addEventListener('click', signOut); $('imp').addEventListener('click', () => gateImport(true));
+  const fromHash = () => { const h = location.hash.slice(1); return at.has(h) ? h : null; };
+  addEventListener('hashchange', () => { if (!$('bd')) return; const id = fromHash(); if (id && cur.id !== id) { if (Q) closeQuiz(); show(id, false); } });
+  const id0 = fromHash() || (at.has(prefs.last) ? prefs.last : views[0].id);
+  if (!fromHash()) history.replaceState(null, '', '#' + id0);
+  show(id0, true);
+}
+
+async function boot() {
+  if (!window.firebase || !firebase.initializeApp) { gateFail('ログイン機能を読み込めませんでした。ネット接続を確認してください。'); return; }
+  const app = firebase.initializeApp(window.FIREBASE_CONFIG); auth = app.auth(); fs = app.firestore();
+  try { await fs.enablePersistence({ synchronizeTabs: true }); } catch (e) { /* 端末に控えを置けないときは、毎回サーバーから読む */ }
+  let on = false;
+  auth.onAuthStateChanged(async (u) => {
+    if (on) { if (!u && !leaving) location.reload(); return; }
+    if (!u) { gateLogin(); return; }
+    on = true; gate('<p>年表を読み込んでいます…</p>');
+    try {
+      const s = await fs.collection('content').doc(APP).get(); if (!s.exists || s.data().app !== APP) { gateImport(false); return; }
+      let d; try { d = checkFile(JSON.parse(s.data().d)); } catch (e) { gateImport(false); return; }
+      start(u, d);
+    } catch (e) { if (code(e) === 'permission-denied') gateDenied(u); else gateFail('年表を読み込めませんでした（' + code(e) + '）。ネット接続を確認してください。', true); }
+  });
+}
+boot();
+})();
+</script>
+</body>
+</html>
